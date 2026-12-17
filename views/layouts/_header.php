@@ -22,6 +22,10 @@ $items = [
         'url' => ['/site/contact'],
     ],
     [
+        'label' => 'Lecturers',
+        'url' => ['/lecturers/index'],
+    ],
+    [
         'label' => 'Login',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
