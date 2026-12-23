@@ -76,9 +76,9 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex(): string
+    public function actionIndex(): Response|string
     {
-        $this->redirect(['login']);
+        return $this->redirect(['login']);
         return $this->render('index');
     }
 
