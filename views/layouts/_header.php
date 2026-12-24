@@ -24,13 +24,17 @@ $items = [
     [
         'label' => 'Master Data',
         'items' => [
-   
+
             [
                 'label' => 'Courses',
                 'url' => ['/courses/index'],
+            ],
+            [
+                'label' => 'lecturers',
+                'url' => ['/lecturers/index'],
             ]]
     ],
-    
+
     [
         'label' => 'Login',
         'url' => ['/site/login'],
