@@ -22,9 +22,15 @@ $items = [
         'url' => ['/site/contact'],
     ],
     [
-        'label' => 'Lecturers',
-        'url' => ['/lecturers/index'],
+        'label' => 'Master Data',
+        'items' => [
+   
+            [
+                'label' => 'Courses',
+                'url' => ['/courses/index'],
+            ]]
     ],
+    
     [
         'label' => 'Login',
         'url' => ['/site/login'],
