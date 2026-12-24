@@ -32,6 +32,10 @@ $items = [
             [
                 'label' => 'lecturers',
                 'url' => ['/lecturers/index'],
+            ],
+            [
+             'label' => 'Study Programs',
+             'url' => ['/study-programs/index']
             ]]
     ],
 
