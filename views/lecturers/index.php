@@ -35,13 +35,17 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attribute' => 'study_program_id',
                 'label' => 'Study Program',
                 'value' => function ($data) {
-                    return $data->studyProgram->name ?? '-';
+                    $sp = \Yii::$app->db->createCommand(
+                        'SELECT * FROM study_programs WHERE id = :id',
+                        [':id' => $data->study_program_id]
+                    )->queryOne();
+                    return $sp ? $sp['name'] : '-';
                 },
             ],
             'code',
             'name',
             'email:email',
-            //'status',
+            'status',
             //'created_at',
             [
                 'class' => ActionColumn::className(),
