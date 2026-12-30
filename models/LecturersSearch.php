@@ -11,6 +11,7 @@ use app\models\Lecturers;
  */
 class LecturersSearch extends Lecturers
 {
+    public $study_program_name;
     /**
      * {@inheritdoc}
      */
@@ -18,7 +19,7 @@ class LecturersSearch extends Lecturers
     {
         return [
             [['id', 'study_program_id'], 'integer'],
-            [['code', 'name', 'email', 'status', 'created_at'], 'safe'],
+            [['code', 'name', 'email', 'status', 'created_at', 'study_program_name'], 'safe'],
         ];
     }
 
@@ -55,6 +56,7 @@ class LecturersSearch extends Lecturers
                 'attributes' => [
                     'id' => ['asc' => ['lecturers.id' => SORT_ASC], 'desc' => ['lecturers.id' => SORT_DESC]],
                     'study_program_id' => ['asc' => ['study_programs.name' => SORT_ASC], 'desc' => ['study_programs.name' => SORT_DESC]],
+                    'study_program_name' => ['asc' => ['study_programs.name' => SORT_ASC], 'desc' => ['study_programs.name' => SORT_DESC]],
                     'code' => ['asc' => ['lecturers.code' => SORT_ASC], 'desc' => ['lecturers.code' => SORT_DESC]],
                     'name' => ['asc' => ['lecturers.name' => SORT_ASC], 'desc' => ['lecturers.name' => SORT_DESC]],
                     'email' => ['asc' => ['lecturers.email' => SORT_ASC], 'desc' => ['lecturers.email' => SORT_DESC]],
@@ -82,7 +84,8 @@ class LecturersSearch extends Lecturers
         $query->andFilterWhere(['like', 'lecturers.code', $this->code])
             ->andFilterWhere(['like', 'lecturers.name', $this->name])
             ->andFilterWhere(['like', 'lecturers.email', $this->email])
-            ->andFilterWhere(['like', 'lecturers.status', $this->status]);
+            ->andFilterWhere(['like', 'lecturers.status', $this->status])
+            ->andFilterWhere(['or', ['like', 'study_programs.name', $this->study_program_name], ['like', 'study_programs.code', $this->study_program_name]]);
 
         return $dataProvider;
     }

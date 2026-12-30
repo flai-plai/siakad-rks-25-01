@@ -26,13 +26,18 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'pager' => [
+            'class' => \yii\bootstrap5\LinkPager::class,
+            'options' => ['class' => 'mt-3'],
+            'listOptions' => ['class' => 'pagination'],
+        ],
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
             //'id',
             //'study_program_id',
             [
-                'attribute' => 'study_program_id',
+                'attribute' => 'study_program_name',
                 'label' => 'Study Program',
                 'value' => function ($data) {
                     return $data->studyProgram->name ?? '-';
