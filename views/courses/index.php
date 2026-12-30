@@ -40,7 +40,13 @@ $this->params['breadcrumbs'][] = $this->title;
             ],
             'code',
             'name',
-            'credit',
+            [
+                'attribute' => 'credit',
+                'label' => 'SKS',
+                'value' => function ($model) {
+                    return $model->credit . ' SKS';
+                },
+            ],
             //'semester',
             //'is_practice',
             //'created_at',
