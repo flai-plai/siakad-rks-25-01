@@ -41,12 +41,27 @@ class LecturersSearch extends Lecturers
      */
     public function search($params, $formName = null)
     {
-        $query = Lecturers::find();
+        $query = Lecturers::find()->joinWith(['studyProgram']);
 
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 5,
+            ],
+            'sort' => [
+                'defaultOrder' => ['id' => SORT_ASC],
+                'attributes' => [
+                    'id' => ['asc' => ['lecturers.id' => SORT_ASC], 'desc' => ['lecturers.id' => SORT_DESC]],
+                    'study_program_id' => ['asc' => ['study_programs.name' => SORT_ASC], 'desc' => ['study_programs.name' => SORT_DESC]],
+                    'code' => ['asc' => ['lecturers.code' => SORT_ASC], 'desc' => ['lecturers.code' => SORT_DESC]],
+                    'name' => ['asc' => ['lecturers.name' => SORT_ASC], 'desc' => ['lecturers.name' => SORT_DESC]],
+                    'email' => ['asc' => ['lecturers.email' => SORT_ASC], 'desc' => ['lecturers.email' => SORT_DESC]],
+                    'status' => ['asc' => ['lecturers.status' => SORT_ASC], 'desc' => ['lecturers.status' => SORT_DESC]],
+                    'created_at' => ['asc' => ['lecturers.created_at' => SORT_ASC], 'desc' => ['lecturers.created_at' => SORT_DESC]],
+                ],
+            ],
         ]);
 
         $this->load($params, $formName);
@@ -59,15 +74,15 @@ class LecturersSearch extends Lecturers
 
         // grid filtering conditions
         $query->andFilterWhere([
-            'id' => $this->id,
-            'study_program_id' => $this->study_program_id,
-            'created_at' => $this->created_at,
+            'lecturers.id' => $this->id,
+            'lecturers.study_program_id' => $this->study_program_id,
+            'lecturers.created_at' => $this->created_at,
         ]);
 
-        $query->andFilterWhere(['like', 'code', $this->code])
-            ->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'email', $this->email])
-            ->andFilterWhere(['like', 'status', $this->status]);
+        $query->andFilterWhere(['like', 'lecturers.code', $this->code])
+            ->andFilterWhere(['like', 'lecturers.name', $this->name])
+            ->andFilterWhere(['like', 'lecturers.email', $this->email])
+            ->andFilterWhere(['like', 'lecturers.status', $this->status]);
 
         return $dataProvider;
     }
