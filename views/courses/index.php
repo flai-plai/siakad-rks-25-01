@@ -29,8 +29,15 @@ $this->params['breadcrumbs'][] = $this->title;
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'id',
-            'study_program_id',
+            // 'id',
+            [
+                'attribute' => 'study_program_id',
+                'label' => 'Program Studi',
+                'value' => function ($model) {
+                    return $model->studyProgram->name;
+                },
+                
+            ],
             'code',
             'name',
             'credit',
