@@ -1,18 +1,31 @@
 <?php
 
+use app\models\Lecturers;
+use app\models\StudyPrograms;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
 /** @var yii\web\View $this */
 /** @var app\models\Lecturers $model */
 /** @var yii\widgets\ActiveForm $form */
+
+if ($model->isNewRecord && empty($model->status)) {
+    $model->status = Lecturers::STATUS_ACTIVE;
+}
 ?>
 
 <div class="lecturers-form">
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'study_program_id')->textInput(['maxlength' => true]) ?>
+    <?= $form->field($model, 'study_program_id')->dropDownList(
+        ArrayHelper::map(StudyPrograms::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'),
+        [
+            'prompt' => 'Select Study Program',
+            'class' => 'form-select',
+        ]
+    ) ?>
 
     <?= $form->field($model, 'code')->textInput(['maxlength' => true]) ?>
 
@@ -20,11 +33,29 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'email')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'status')->dropDownList([ 'active' => 'Active', 'inactive' => 'Inactive', ], ['prompt' => '']) ?>
+    <?= $form->field($model, 'status')->radioList(
+        [
+            Lecturers::STATUS_ACTIVE => 'Active',
+            Lecturers::STATUS_INACTIVE => 'Inactive',
+        ],
+        [
+            'item' => function ($index, $label, $name, $checked, $value) {
+                return Html::tag(
+                    'div',
+                    Html::radio($name, $checked, [
+                        'value' => $value,
+                        'id' => 'lecturers-status-' . $value,
+                        'class' => 'form-check-input',
+                    ]) . Html::label($label, 'lecturers-status-' . $value, [
+                        'class' => 'form-check-label',
+                    ]),
+                    ['class' => 'form-check form-check-inline']
+                );
+            },
+        ]
+    ) ?>
 
-    <?= $form->field($model, 'created_at')->textInput() ?>
-
-    <div class="form-group">
+    <div class="form-group mt-3">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
     </div>
 
